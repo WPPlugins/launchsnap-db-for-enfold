@@ -73,7 +73,7 @@ class Launchsnap_Db {
 	public function __construct() {
 
 		$this->plugin_name = 'launchsnap-db-for-enfold';
-		$this->version = '1.0.1';
+		$this->version = '1.0.2';
 		$this->load_dependencies();
 		$this->define_admin_hooks();
 
@@ -139,6 +139,7 @@ class Launchsnap_Db {
 
 		//Save all other additionals values here
 		$this->loader->add_action('admin_init', $plugin_admin,'handle_export_request');
+		$this->loader->add_action( 'admin_post_launchsnap_db_delete_entry', $plugin_admin, 'handle_delete_entry_request' );
 
 		//Create our own class for forms
 		//$this->loader->add_action('after_setup_theme', $plugin_admin,'lse_form_class',20);
